@@ -18,19 +18,13 @@ public sealed class TextCenteringDrawable : IDrawable
     private static readonly Color Guide = Color.FromArgb("#D8D2C6");
     private static readonly Color CentreLine = Color.FromArgb("#E0362E");
 
-    /// <summary>
-    /// The view's logical width. On Windows at 200% scaling GraphicsView passes dirtyRect in physical
-    /// pixels, which would put the centred circle off-screen; the view's own Width is in DIPs.
-    /// </summary>
-    public float ViewWidth { get; set; }
-
     private static readonly Microsoft.Maui.Graphics.Font DefaultFace = Microsoft.Maui.Graphics.Font.Default;
     private static readonly Microsoft.Maui.Graphics.Font OpenSansFace = new("OpenSansRegular");
 
     public void Draw(ICanvas canvas, RectF dirtyRect)
     {
         var x = 20f;
-        var width = (ViewWidth > 0 ? ViewWidth : dirtyRect.Width) - 40f;
+        var width = dirtyRect.Width - 40f;
         var y = 12f;
 
         y = DrawCase(canvas, x, y, width, 12f, 24f, 20f, DefaultFace,

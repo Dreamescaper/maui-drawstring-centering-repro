@@ -33,13 +33,7 @@ public sealed class MainPage : ContentPage
             }
         };
 
-        var drawable = new TextCenteringDrawable();
-        var canvas = new GraphicsView { Drawable = drawable };
-        canvas.SizeChanged += (_, _) =>
-        {
-            drawable.ViewWidth = (float)canvas.Width;
-            canvas.Invalidate();
-        };
+        var canvas = new GraphicsView { Drawable = new TextCenteringDrawable() };
 
         var footer = new Label
         {
