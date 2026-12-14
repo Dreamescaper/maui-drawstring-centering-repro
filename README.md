@@ -1,5 +1,7 @@
 # DrawString vertical-centring repro (.NET 11)
 
+Upstream issue: [dotnet/maui#41800](https://github.com/dotnet/maui/issues/41800)
+
 A minimal .NET 11 MAUI app for this call in `Microsoft.Maui.Graphics`:
 
 ```csharp
