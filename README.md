@@ -34,13 +34,17 @@ above the line.
 |---|---|---|---|
 | Default · 12 pt | -0.4 DIP | -1.5 DIP | +0.8 DIP |
 | Default · 96 pt | -1.5 DIP | **-11.5 DIP** | +5.8 DIP |
-| OpenSans · 12 pt | -0.6 DIP | +0.5 DIP | +0.8 DIP |
-| OpenSans · 96 pt | -1.5 DIP | +0.3 DIP | +5.8 DIP |
+| OpenSans · 12 pt | -0.6 DIP | -0.8 DIP | +0.8 DIP |
+| OpenSans · 96 pt | -1.5 DIP | **-10.7 DIP** | +5.8 DIP |
 
-The default font is Roboto on Android, the system font on iOS, and Segoe UI on Windows. With the
-default font, the iOS digits sit far above the centre at the large size; with the same font on both
-platforms the two results are close. Windows is below the centre for both fonts, a separate,
-font-independent offset.
+The default font is Roboto on Android, the system font on iOS, and Segoe UI on Windows. On iOS both
+fonts sit far above the centre at the large size, so the offset is not SF-Pro-specific. Windows is
+below the centre for both fonts, a separate, font-independent offset.
+
+The OpenSans case only became a real control after using CoreText's PostScript name
+(`OpenSans-Regular`) on iOS. The MAUI alias `OpenSansRegular` is not a CoreText name, and
+`new CTFont("OpenSansRegular", ...)` silently falls back to Helvetica, whose metrics made the first
+version of this repro look centred on iOS.
 
 The iOS `Microsoft.Maui.Graphics` backend adds a descent correction when centring:
 
