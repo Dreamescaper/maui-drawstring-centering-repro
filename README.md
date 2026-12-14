@@ -30,15 +30,17 @@ remaining difference is the backend's own text layout rather than a Roboto/SF Pr
 Ink offset from the red line, measured from the committed screenshots. Negative means the digits are
 above the line.
 
-| Case | Android | iOS |
-|---|---|---|
-| Default · 12 pt | -0.4 DIP | -1.5 DIP |
-| Default · 96 pt | -1.5 DIP | **-11.5 DIP** |
-| OpenSans · 12 pt | -0.6 DIP | +0.5 DIP |
-| OpenSans · 96 pt | -1.5 DIP | +0.3 DIP |
+| Case | Android | iOS | Windows |
+|---|---|---|---|
+| Default · 12 pt | -0.4 DIP | -1.5 DIP | +0.8 DIP |
+| Default · 96 pt | -1.5 DIP | **-11.5 DIP** | +5.8 DIP |
+| OpenSans · 12 pt | -0.6 DIP | +0.5 DIP | +0.8 DIP |
+| OpenSans · 96 pt | -1.5 DIP | +0.3 DIP | +5.8 DIP |
 
-The default font is Roboto on Android and SF Pro on iOS. With the default font, the iOS digits sit far
-above the centre at the large size; with the same font on both platforms the two results are close.
+The default font is Roboto on Android, the system font on iOS, and Segoe UI on Windows. With the
+default font, the iOS digits sit far above the centre at the large size; with the same font on both
+platforms the two results are close. Windows is below the centre for both fonts, a separate,
+font-independent offset.
 
 The iOS `Microsoft.Maui.Graphics` backend adds a descent correction when centring:
 
@@ -61,13 +63,15 @@ The screenshots were captured from this repo, not from another app.
 | Full screen | [`comparison-full.png`](screenshots/comparison-full.png) |
 | Default font, 96 pt | [`comparison-default.png`](screenshots/comparison-default.png) |
 | Bundled OpenSans, 96 pt | [`comparison-opensans.png`](screenshots/comparison-opensans.png) |
+| Windows full screen | [`windows.png`](screenshots/windows.png) |
 
-Raw captures: [`android.png`](screenshots/android.png), [`ios.png`](screenshots/ios.png).
+Raw captures: [`android.png`](screenshots/android.png), [`ios.png`](screenshots/ios.png), [`windows.png`](screenshots/windows.png).
 
 Captured with:
 
 - **Android**: `sdk_gphone64_arm64` emulator, API 37, 420 dpi (2.625x)
 - **iOS**: iPhone 18 Pro simulator, iOS 27.0 (3x)
+- **Windows**: Windows 11 ARM 25H2 VM, 200% scale, captured at physical resolution
 - .NET SDK 11.0.100, `Microsoft.Maui.Controls` 11.0.0
 
 ## Requirements
