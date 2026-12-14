@@ -19,7 +19,14 @@ public sealed class TextCenteringDrawable : IDrawable
     private static readonly Color CentreLine = Color.FromArgb("#E0362E");
 
     private static readonly Microsoft.Maui.Graphics.Font DefaultFace = Microsoft.Maui.Graphics.Font.Default;
+
+#if IOS || MACCATALYST
+    // CoreText resolves PostScript names, not the MAUI font alias; "OpenSansRegular" falls back to
+    // Helvetica here, while Android and Windows resolve the registered alias.
+    private static readonly Microsoft.Maui.Graphics.Font OpenSansFace = new("OpenSans-Regular");
+#else
     private static readonly Microsoft.Maui.Graphics.Font OpenSansFace = new("OpenSansRegular");
+#endif
 
     public void Draw(ICanvas canvas, RectF dirtyRect)
     {
